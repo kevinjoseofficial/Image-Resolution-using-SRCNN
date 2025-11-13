@@ -1,0 +1,525 @@
+
+(base) C:\Users\kevin>cd Documents/AI_PROJECT/Image_Super_Resolution
+
+(base) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>conda activate super_res
+
+(super_res) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>python check_setup.py
+
+🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍
+     Image Super-Resolution Setup Checker
+🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍
+
+============================================================
+  Checking Python Version
+============================================================
+Python version: 3.10.19
+✅ Python version is compatible
+
+============================================================
+  Checking Required Packages
+============================================================
+✅ torch
+✅ torchvision
+✅ numpy
+✅ cv2
+✅ matplotlib
+✅ sklearn
+✅ skimage
+✅ PIL
+✅ flask
+✅ flask_cors
+
+✅ All packages installed!
+
+============================================================
+  Checking File Structure
+============================================================
+✅ train_srcnn.py            (Training script)
+✅ app.py                    (Flask backend)
+✅ requirements.txt          (Dependencies list)
+✅ templates/index.html      (Web interface)
+
+============================================================
+  Checking Dataset
+============================================================
+✅ Low resolution folder: dataset/low_res
+✅ High resolution folder: dataset/high_res
+   Found 1540 images in low_res
+   Found 2440 images in high_res
+
+============================================================
+  Checking Trained Model
+============================================================
+❌ No trained model found
+   ℹ️  Run 'python train_srcnn_pytorch.py' to train the model
+
+============================================================
+  Testing Critical Imports
+============================================================
+   Version: 2.9.0+cu126
+✅ PyTorch imports successfully
+   Version: 0.24.0+cu126
+✅ TorchVision imports successfully
+   Version: 4.8.1
+✅ OpenCV imports successfully
+<string>:1: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in Flask 3.1. Use feature detection or 'importlib.metadata.version("flask")' instead.
+   Version: 3.0.0
+✅ Flask imports successfully
+
+============================================================
+  Checking GPU Availability
+============================================================
+✅ GPU detected: NVIDIA GeForce RTX 4050 Laptop GPU
+   CUDA Version: 12.6
+   Memory: 6.44 GB
+   ℹ️  Training will be MUCH faster with GPU!
+
+============================================================
+  Summary
+============================================================
+
+Checks passed: 5/6
+
+✅ Python Version
+✅ Required Packages
+✅ File Structure
+✅ Dataset
+❌ Trained Model
+✅ Import Tests
+
+⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️
+Some issues found. Please fix them before proceeding.
+
+Common fixes:
+- Missing packages: pip install -r requirements.txt
+- Missing files: Check the README.md for file locations
+- No dataset: Download from Kaggle and extract to dataset/
+⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️
+
+(super_res) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>python test_gpu.py
+
+======================================================================
+                    PYTORCH GPU DETECTION TEST
+======================================================================
+
+📦 PyTorch Information:
+   Version: 2.9.0+cu126
+   CUDA Available: True
+   CUDA Version: 12.6
+
+🔍 GPU Detection:
+   ✅ GPU detected: NVIDIA GeForce RTX 4050 Laptop GPU
+   Device Count: 1
+   Current Device: 0
+   Device Name: NVIDIA GeForce RTX 4050 Laptop GPU
+   Total Memory: 6.44 GB
+   ℹ️  Training will use GPU (MUCH FASTER!)
+
+💻 All Available Devices:
+   CPU: Available
+   GPU 0: NVIDIA GeForce RTX 4050 Laptop GPU
+
+⚡ Performance Test:
+   Running matrix multiplication benchmark...
+
+   Testing CPU:
+   CPU Time: 0.5825 seconds
+
+   Testing GPU:
+   GPU Time: 0.0468 seconds
+
+   🚀 GPU is 12.4x faster than CPU!
+
+💾 GPU Memory Information:
+   Allocated Memory: 0.41 GB
+   Reserved Memory: 0.42 GB
+
+======================================================================
+                         RECOMMENDATIONS
+======================================================================
+
+✅ GPU DETECTED - You're all set for fast training!
+
+   Training Speed Estimate:
+   - 1000 images, 200 epochs: ~5-15 minutes
+   - You can use larger batch sizes (8-16)
+   - You can train with more epochs (200+)
+
+   Optimization Tips:
+   - Close other GPU-intensive applications
+   - Monitor GPU temperature (keep below 85°C)
+   - Use batch size 8-16 for 6GB GPU
+
+======================================================================
+
+💡 TIP: Run 'python train_srcnn.py' to start training!
+   The script will automatically use GPU if available.
+
+
+(super_res) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>python train_srcnn.py
+
+======================================================================
+PyTorch GPU Configuration
+======================================================================
+✅ GPU detected: NVIDIA GeForce RTX 4050 Laptop GPU
+   Memory: 6.44 GB
+   Training will use GPU (MUCH FASTER!)
+======================================================================
+
+
+======================================================================
+Image Super-Resolution Training - 4x Upscaling (128→512)
+======================================================================
+
+Configuration:
+  Input size:  128x128
+  Output size: 512x512
+  Scale factor: 4x
+  Batch size:  2
+  Epochs:      200
+  Learning rate: 5e-05
+  Device: cuda
+
+Loading dataset...
+Found 1540 LR images and 2440 HR images
+
+Dataset Summary:
+  Paired images: 1540
+  LR-only (synthetic HR): 0
+  HR-only (synthetic LR): 900
+  Total training pairs: 2440
+
+Dataset Split:
+  Training set:   1952 images
+  Validation set: 488 images
+
+Building SRCNN model...
+Total parameters: 1,696,131
+
+======================================================================
+Starting Training
+======================================================================
+Training with GPU: ~9-10 hours for 1500+ images
+======================================================================
+
+Epoch 1/200 - Loss: 0.024110 - Val Loss: 0.011078 ✓ (Best)
+Epoch 2/200 - Loss: 0.010057 - Val Loss: 0.008107 ✓ (Best)
+Epoch 3/200 - Loss: 0.007339 - Val Loss: 0.006722 ✓ (Best)
+Epoch 4/200 - Loss: 0.006836 - Val Loss: 0.007091
+Epoch 5/200 - Loss: 0.006407 - Val Loss: 0.006883
+Epoch 6/200 - Loss: 0.006190 - Val Loss: 0.005802 ✓ (Best)
+Epoch 7/200 - Loss: 0.005924 - Val Loss: 0.005679 ✓ (Best)
+Epoch 8/200 - Loss: 0.006034 - Val Loss: 0.006196
+Epoch 9/200 - Loss: 0.005494 - Val Loss: 0.005432 ✓ (Best)
+Epoch 10/200 - Loss: 0.005478 - Val Loss: 0.005169 ✓ (Best)
+Epoch 11/200 - Loss: 0.005401 - Val Loss: 0.005238
+Epoch 12/200 - Loss: 0.005427 - Val Loss: 0.005060 ✓ (Best)
+Epoch 13/200 - Loss: 0.005299 - Val Loss: 0.012402
+Epoch 14/200 - Loss: 0.005095 - Val Loss: 0.004948 ✓ (Best)
+Epoch 15/200 - Loss: 0.005004 - Val Loss: 0.005567
+Epoch 16/200 - Loss: 0.005047 - Val Loss: 0.004819 ✓ (Best)
+Epoch 17/200 - Loss: 0.004874 - Val Loss: 0.004935
+Epoch 18/200 - Loss: 0.004890 - Val Loss: 0.004727 ✓ (Best)
+Epoch 19/200 - Loss: 0.004764 - Val Loss: 0.005307
+Epoch 20/200 - Loss: 0.004871 - Val Loss: 0.004799
+Epoch 21/200 - Loss: 0.004713 - Val Loss: 0.004581 ✓ (Best)
+Epoch 22/200 - Loss: 0.004683 - Val Loss: 0.004685
+Epoch 23/200 - Loss: 0.004685 - Val Loss: 0.004593
+Epoch 24/200 - Loss: 0.004679 - Val Loss: 0.004570 ✓ (Best)
+Epoch 25/200 - Loss: 0.004670 - Val Loss: 0.004805
+Epoch 26/200 - Loss: 0.004627 - Val Loss: 0.004490 ✓ (Best)
+Epoch 27/200 - Loss: 0.004503 - Val Loss: 0.004930
+Epoch 28/200 - Loss: 0.004530 - Val Loss: 0.004561
+Epoch 29/200 - Loss: 0.004325 - Val Loss: 0.005252
+Epoch 30/200 - Loss: 0.004009 - Val Loss: 0.003790 ✓ (Best)
+Epoch 31/200 - Loss: 0.004050 - Val Loss: 0.004387
+Epoch 32/200 - Loss: 0.003748 - Val Loss: 0.003911
+Epoch 33/200 - Loss: 0.003747 - Val Loss: 0.003628 ✓ (Best)
+Epoch 34/200 - Loss: 0.003749 - Val Loss: 0.005125
+Epoch 35/200 - Loss: 0.003734 - Val Loss: 0.003612 ✓ (Best)
+Epoch 36/200 - Loss: 0.003707 - Val Loss: 0.003630
+Epoch 37/200 - Loss: 0.003683 - Val Loss: 0.003553 ✓ (Best)
+Epoch 38/200 - Loss: 0.003628 - Val Loss: 0.003507 ✓ (Best)
+Epoch 39/200 - Loss: 0.003624 - Val Loss: 0.004165
+Epoch 40/200 - Loss: 0.003598 - Val Loss: 0.003746
+Epoch 41/200 - Loss: 0.003551 - Val Loss: 0.003495 ✓ (Best)
+Epoch 42/200 - Loss: 0.003574 - Val Loss: 0.003483 ✓ (Best)
+Epoch 43/200 - Loss: 0.003561 - Val Loss: 0.003532
+Epoch 44/200 - Loss: 0.003512 - Val Loss: 0.003427 ✓ (Best)
+Epoch 45/200 - Loss: 0.003571 - Val Loss: 0.003551
+Epoch 46/200 - Loss: 0.003599 - Val Loss: 0.003840
+Epoch 47/200 - Loss: 0.003388 - Val Loss: 0.003441
+Epoch 48/200 - Loss: 0.003517 - Val Loss: 0.003467
+Epoch 49/200 - Loss: 0.003433 - Val Loss: 0.003437
+Epoch 50/200 - Loss: 0.003505 - Val Loss: 0.003382 ✓ (Best)
+Epoch 51/200 - Loss: 0.003426 - Val Loss: 0.003449
+Epoch 52/200 - Loss: 0.003422 - Val Loss: 0.003695
+Epoch 53/200 - Loss: 0.003436 - Val Loss: 0.003530
+Epoch 54/200 - Loss: 0.003419 - Val Loss: 0.003376 ✓ (Best)
+Epoch 55/200 - Loss: 0.003457 - Val Loss: 0.003396
+Epoch 56/200 - Loss: 0.003371 - Val Loss: 0.003691
+Epoch 57/200 - Loss: 0.003438 - Val Loss: 0.003701
+Epoch 58/200 - Loss: 0.003360 - Val Loss: 0.003439
+Epoch 59/200 - Loss: 0.003360 - Val Loss: 0.003370 ✓ (Best)
+Epoch 60/200 - Loss: 0.003444 - Val Loss: 0.003411
+Epoch 61/200 - Loss: 0.003338 - Val Loss: 0.003462
+Epoch 62/200 - Loss: 0.003320 - Val Loss: 0.003455
+Epoch 63/200 - Loss: 0.003354 - Val Loss: 0.003455
+Epoch 64/200 - Loss: 0.003332 - Val Loss: 0.003356 ✓ (Best)
+Epoch 65/200 - Loss: 0.003373 - Val Loss: 0.003349 ✓ (Best)
+Epoch 66/200 - Loss: 0.003326 - Val Loss: 0.003479
+Epoch 67/200 - Loss: 0.003333 - Val Loss: 0.003305 ✓ (Best)
+Epoch 68/200 - Loss: 0.003300 - Val Loss: 0.003368
+Epoch 69/200 - Loss: 0.003317 - Val Loss: 0.003337
+Epoch 70/200 - Loss: 0.003387 - Val Loss: 0.003372
+Epoch 71/200 - Loss: 0.003264 - Val Loss: 0.003374
+Epoch 72/200 - Loss: 0.003380 - Val Loss: 0.003300 ✓ (Best)
+Epoch 73/200 - Loss: 0.003244 - Val Loss: 0.003351
+Epoch 74/200 - Loss: 0.003333 - Val Loss: 0.003580
+Epoch 75/200 - Loss: 0.003237 - Val Loss: 0.003396
+Epoch 76/200 - Loss: 0.003309 - Val Loss: 0.003330
+Epoch 77/200 - Loss: 0.003301 - Val Loss: 0.003317
+Epoch 78/200 - Loss: 0.003262 - Val Loss: 0.003524
+Epoch 79/200 - Loss: 0.003237 - Val Loss: 0.003666
+Epoch 80/200 - Loss: 0.003249 - Val Loss: 0.003343
+Epoch 81/200 - Loss: 0.003267 - Val Loss: 0.003328
+Epoch 82/200 - Loss: 0.003281 - Val Loss: 0.003296 ✓ (Best)
+Epoch 83/200 - Loss: 0.003261 - Val Loss: 0.003313
+Epoch 84/200 - Loss: 0.003245 - Val Loss: 0.003296 ✓ (Best)
+Epoch 85/200 - Loss: 0.003274 - Val Loss: 0.003264 ✓ (Best)
+Epoch 86/200 - Loss: 0.003251 - Val Loss: 0.003404
+Epoch 87/200 - Loss: 0.003228 - Val Loss: 0.003342
+Epoch 88/200 - Loss: 0.003205 - Val Loss: 0.003378
+Epoch 89/200 - Loss: 0.003214 - Val Loss: 0.003752
+Epoch 90/200 - Loss: 0.003287 - Val Loss: 0.003275
+Epoch 91/200 - Loss: 0.003176 - Val Loss: 0.003303
+Epoch 92/200 - Loss: 0.003194 - Val Loss: 0.003260 ✓ (Best)
+Epoch 93/200 - Loss: 0.003206 - Val Loss: 0.003264
+Epoch 94/200 - Loss: 0.003186 - Val Loss: 0.003282
+Epoch 95/200 - Loss: 0.003227 - Val Loss: 0.003252 ✓ (Best)
+Epoch 96/200 - Loss: 0.003173 - Val Loss: 0.003305
+Epoch 97/200 - Loss: 0.003223 - Val Loss: 0.003269
+Epoch 98/200 - Loss: 0.003153 - Val Loss: 0.004239
+Epoch 99/200 - Loss: 0.003251 - Val Loss: 0.003281
+Epoch 100/200 - Loss: 0.003135 - Val Loss: 0.003234 ✓ (Best)
+Epoch 101/200 - Loss: 0.003156 - Val Loss: 0.003995
+Epoch 102/200 - Loss: 0.003211 - Val Loss: 0.003228 ✓ (Best)
+Epoch 103/200 - Loss: 0.003156 - Val Loss: 0.003266
+Epoch 104/200 - Loss: 0.003230 - Val Loss: 0.003364
+Epoch 105/200 - Loss: 0.003102 - Val Loss: 0.003243
+Epoch 106/200 - Loss: 0.003176 - Val Loss: 0.004280
+Epoch 107/200 - Loss: 0.003153 - Val Loss: 0.003220 ✓ (Best)
+Epoch 108/200 - Loss: 0.003157 - Val Loss: 0.003321
+Epoch 109/200 - Loss: 0.003213 - Val Loss: 0.003201 ✓ (Best)
+Epoch 110/200 - Loss: 0.003115 - Val Loss: 0.003324
+Epoch 111/200 - Loss: 0.003211 - Val Loss: 0.003216
+Epoch 112/200 - Loss: 0.003122 - Val Loss: 0.003248
+Epoch 113/200 - Loss: 0.003109 - Val Loss: 0.003256
+Epoch 114/200 - Loss: 0.003183 - Val Loss: 0.003272
+Epoch 115/200 - Loss: 0.003105 - Val Loss: 0.003194 ✓ (Best)
+Epoch 116/200 - Loss: 0.003113 - Val Loss: 0.003253
+Epoch 117/200 - Loss: 0.003113 - Val Loss: 0.003600
+Epoch 118/200 - Loss: 0.003125 - Val Loss: 0.003208
+Epoch 119/200 - Loss: 0.003098 - Val Loss: 0.003268
+Epoch 120/200 - Loss: 0.003137 - Val Loss: 0.003241
+Epoch 121/200 - Loss: 0.003068 - Val Loss: 0.003223
+Epoch 122/200 - Loss: 0.003084 - Val Loss: 0.003231
+Epoch 123/200 - Loss: 0.003113 - Val Loss: 0.003634
+Epoch 124/200 - Loss: 0.003102 - Val Loss: 0.003244
+Epoch 125/200 - Loss: 0.003126 - Val Loss: 0.003214
+Epoch 126/200 - Loss: 0.003050 - Val Loss: 0.003226
+Epoch 127/200 - Loss: 0.002973 - Val Loss: 0.003183 ✓ (Best)
+Epoch 128/200 - Loss: 0.002976 - Val Loss: 0.003204
+Epoch 129/200 - Loss: 0.002985 - Val Loss: 0.003183 ✓ (Best)
+Epoch 130/200 - Loss: 0.002984 - Val Loss: 0.003254
+Epoch 131/200 - Loss: 0.002972 - Val Loss: 0.003216
+Epoch 132/200 - Loss: 0.002980 - Val Loss: 0.003170 ✓ (Best)
+Epoch 133/200 - Loss: 0.002967 - Val Loss: 0.003171
+Epoch 134/200 - Loss: 0.002966 - Val Loss: 0.003191
+Epoch 135/200 - Loss: 0.002964 - Val Loss: 0.003199
+Epoch 136/200 - Loss: 0.002963 - Val Loss: 0.003209
+Epoch 137/200 - Loss: 0.002975 - Val Loss: 0.003282
+Epoch 138/200 - Loss: 0.002946 - Val Loss: 0.003185
+Epoch 139/200 - Loss: 0.002963 - Val Loss: 0.003231
+Epoch 140/200 - Loss: 0.002970 - Val Loss: 0.003181
+Epoch 141/200 - Loss: 0.002944 - Val Loss: 0.003169 ✓ (Best)
+Epoch 142/200 - Loss: 0.002966 - Val Loss: 0.003192
+Epoch 143/200 - Loss: 0.002953 - Val Loss: 0.003172
+Epoch 144/200 - Loss: 0.002940 - Val Loss: 0.003271
+Epoch 145/200 - Loss: 0.002961 - Val Loss: 0.003185
+Epoch 146/200 - Loss: 0.002939 - Val Loss: 0.003272
+Epoch 147/200 - Loss: 0.002949 - Val Loss: 0.003181
+Epoch 148/200 - Loss: 0.002953 - Val Loss: 0.003183
+Epoch 149/200 - Loss: 0.002938 - Val Loss: 0.003170
+Epoch 150/200 - Loss: 0.002945 - Val Loss: 0.003172
+Epoch 151/200 - Loss: 0.002940 - Val Loss: 0.003211
+Epoch 152/200 - Loss: 0.002938 - Val Loss: 0.003192
+Epoch 153/200 - Loss: 0.002901 - Val Loss: 0.003157 ✓ (Best)
+Epoch 154/200 - Loss: 0.002894 - Val Loss: 0.003167
+Epoch 155/200 - Loss: 0.002897 - Val Loss: 0.003188
+Epoch 156/200 - Loss: 0.002894 - Val Loss: 0.003164
+Epoch 157/200 - Loss: 0.002895 - Val Loss: 0.003172
+Epoch 158/200 - Loss: 0.002892 - Val Loss: 0.003172
+Epoch 159/200 - Loss: 0.002889 - Val Loss: 0.003162
+Epoch 160/200 - Loss: 0.002894 - Val Loss: 0.003163
+Epoch 161/200 - Loss: 0.002886 - Val Loss: 0.003178
+Epoch 162/200 - Loss: 0.002886 - Val Loss: 0.003172
+Epoch 163/200 - Loss: 0.002885 - Val Loss: 0.003169
+Epoch 164/200 - Loss: 0.002883 - Val Loss: 0.003171
+Epoch 165/200 - Loss: 0.002871 - Val Loss: 0.003162
+Epoch 166/200 - Loss: 0.002869 - Val Loss: 0.003160
+Epoch 167/200 - Loss: 0.002870 - Val Loss: 0.003161
+Epoch 168/200 - Loss: 0.002868 - Val Loss: 0.003162
+Epoch 169/200 - Loss: 0.002868 - Val Loss: 0.003170
+Epoch 170/200 - Loss: 0.002866 - Val Loss: 0.003163
+Epoch 171/200 - Loss: 0.002865 - Val Loss: 0.003161
+Epoch 172/200 - Loss: 0.002865 - Val Loss: 0.003164
+Epoch 173/200 - Loss: 0.002864 - Val Loss: 0.003183
+Epoch 174/200 - Loss: 0.002863 - Val Loss: 0.003168
+Epoch 175/200 - Loss: 0.002862 - Val Loss: 0.003165
+Epoch 176/200 - Loss: 0.002856 - Val Loss: 0.003163
+Epoch 177/200 - Loss: 0.002856 - Val Loss: 0.003161
+Epoch 178/200 - Loss: 0.002855 - Val Loss: 0.003162
+Epoch 179/200 - Loss: 0.002855 - Val Loss: 0.003161
+Epoch 180/200 - Loss: 0.002854 - Val Loss: 0.003172
+Epoch 181/200 - Loss: 0.002854 - Val Loss: 0.003164
+Epoch 182/200 - Loss: 0.002854 - Val Loss: 0.003163
+Epoch 183/200 - Loss: 0.002853 - Val Loss: 0.003167
+Epoch 184/200 - Loss: 0.002853 - Val Loss: 0.003165
+Epoch 185/200 - Loss: 0.002852 - Val Loss: 0.003163
+Epoch 186/200 - Loss: 0.002852 - Val Loss: 0.003165
+Epoch 187/200 - Loss: 0.002849 - Val Loss: 0.003165
+Epoch 188/200 - Loss: 0.002848 - Val Loss: 0.003165
+Epoch 189/200 - Loss: 0.002848 - Val Loss: 0.003166
+Epoch 190/200 - Loss: 0.002848 - Val Loss: 0.003164
+Epoch 191/200 - Loss: 0.002848 - Val Loss: 0.003162
+Epoch 192/200 - Loss: 0.002847 - Val Loss: 0.003165
+Epoch 193/200 - Loss: 0.002847 - Val Loss: 0.003167
+Epoch 194/200 - Loss: 0.002847 - Val Loss: 0.003166
+Epoch 195/200 - Loss: 0.002847 - Val Loss: 0.003161
+Epoch 196/200 - Loss: 0.002847 - Val Loss: 0.003165
+Epoch 197/200 - Loss: 0.002846 - Val Loss: 0.003165
+Epoch 198/200 - Loss: 0.002845 - Val Loss: 0.003167
+Epoch 199/200 - Loss: 0.002845 - Val Loss: 0.003165
+Epoch 200/200 - Loss: 0.002845 - Val Loss: 0.003167
+
+Training completed in 590.1 minutes
+
+Evaluating model...
+
+======================================================================
+FINAL RESULTS
+======================================================================
+
+Baseline (Bicubic Interpolation):
+  PSNR: 26.21 dB
+  SSIM: 0.7812
+
+Super-Resolution Model:
+  PSNR: 30.52 dB  (Δ +4.30 dB)
+  SSIM: 0.8311  (Δ +0.0499)
+======================================================================
+
+✓ Model saved as 'srcnn_final.pth'
+✓ Best model saved as 'srcnn_best.pth'
+
+Generating visualization...
+Clipping input data to the valid range for imshow with RGB data ([0..1] for floats or [0..255] for integers).
+Clipping input data to the valid range for imshow with RGB data ([0..1] for floats or [0..255] for integers).
+Results saved to training_results.png
+
+✅ Training complete! Run: python app.py
+
+(super_res) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>python check_setup.py
+
+🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍
+     Image Super-Resolution Setup Checker
+🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍 🔍
+
+============================================================
+  Checking Python Version
+============================================================
+Python version: 3.10.19
+✅ Python version is compatible
+
+============================================================
+  Checking Required Packages
+============================================================
+✅ torch
+✅ torchvision
+✅ numpy
+✅ cv2
+✅ matplotlib
+✅ sklearn
+✅ skimage
+✅ PIL
+✅ flask
+✅ flask_cors
+
+✅ All packages installed!
+
+============================================================
+  Checking File Structure
+============================================================
+✅ train_srcnn.py            (Training script)
+✅ app.py                    (Flask backend)
+✅ requirements.txt          (Dependencies list)
+✅ templates/index.html      (Web interface)
+
+============================================================
+  Checking Dataset
+============================================================
+✅ Low resolution folder: dataset/low_res
+✅ High resolution folder: dataset/high_res
+   Found 1540 images in low_res
+   Found 2440 images in high_res
+
+============================================================
+  Checking Trained Model
+============================================================
+✅ srcnn_best.pth found (6.48 MB)
+
+============================================================
+  Testing Critical Imports
+============================================================
+   Version: 2.9.0+cu126
+✅ PyTorch imports successfully
+   Version: 0.24.0+cu126
+✅ TorchVision imports successfully
+   Version: 4.8.1
+✅ OpenCV imports successfully
+<string>:1: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in Flask 3.1. Use feature detection or 'importlib.metadata.version("flask")' instead.
+   Version: 3.0.0
+✅ Flask imports successfully
+
+============================================================
+  Checking GPU Availability
+============================================================
+✅ GPU detected: NVIDIA GeForce RTX 4050 Laptop GPU
+   CUDA Version: 12.6
+   Memory: 6.44 GB
+   ℹ️  Training will be MUCH faster with GPU!
+
+============================================================
+  Summary
+============================================================
+
+Checks passed: 6/6
+
+✅ Python Version
+✅ Required Packages
+✅ File Structure
+✅ Dataset
+✅ Trained Model
+✅ Import Tests
+
+🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉
+Everything looks good! You're ready to go!
+
+Next steps:
+1. If model not trained: python train_srcnn.py
+2. Run the application: python app.py
+3. Open browser: http://localhost:5000
+🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉 🎉
+
+(super_res) C:\Users\kevin\Documents\AI_PROJECT\Image_Super_Resolution>
